@@ -1,6 +1,6 @@
 package br.udesc.ceavi.ppr.rangoja.controller;
 
-import br.udesc.ceavi.ppr.rangoja.exception.CadastroProdutoException;
+import br.udesc.ceavi.ppr.rangoja.exception.CadastroException;
 import br.udesc.ceavi.ppr.rangoja.model.Produto;
 import br.udesc.ceavi.ppr.rangoja.repository.ProdutoRepository;
 import br.udesc.ceavi.ppr.rangoja.view.TelaCadastroProduto;
@@ -30,7 +30,7 @@ public class CadastroProdutoController {
             String nome = telaCadastro.getNomeProduto();
             String descricao = telaCadastro.getDescricao();
             BigDecimal preco = telaCadastro.getPrecoProduto();
-            double tempoPreparo = telaCadastro.getTempoPreparo();
+            float tempoPreparo = telaCadastro.getTempoPreparo();
             String categoria = telaCadastro.getCategoria();
 
             produto = new Produto(nome, descricao, preco, categoria, tempoPreparo);
@@ -38,7 +38,7 @@ public class CadastroProdutoController {
             telaCadastro.limparCampos();
             telaCadastro.apresentarMensagem("Produto cadastrado com sucesso!");
 
-        }catch (CadastroProdutoException e){
+        }catch (CadastroException e){
             telaCadastro.limparCampos();
             telaCadastro.apresentarMensagem(e.getMessage());
 

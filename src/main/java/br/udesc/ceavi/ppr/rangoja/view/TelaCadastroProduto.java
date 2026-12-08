@@ -1,6 +1,6 @@
 package br.udesc.ceavi.ppr.rangoja.view;
 
-import br.udesc.ceavi.ppr.rangoja.exception.CadastroProdutoException;
+import br.udesc.ceavi.ppr.rangoja.exception.CadastroException;
 
 import javax.swing.*;
 import java.awt.event.ActionListener;
@@ -22,17 +22,19 @@ public class TelaCadastroProduto extends JFrame {
 
     }
 
+
+
     public String getNomeProduto(){
         return txtNomeProduto.getText();
     }
 
-    public BigDecimal getPrecoProduto() throws CadastroProdutoException{
+    public BigDecimal getPrecoProduto() throws CadastroException {
         try {
             BigDecimal precoFormatado = new BigDecimal(txtPrecoProduto.getText().replace(",", "."));
             return precoFormatado;
         }
         catch (NumberFormatException ex){
-            throw new CadastroProdutoException("Preço do produto informado é inválido");
+            throw new CadastroException("Preço do produto informado é inválido");
         }
     }
 
@@ -44,12 +46,12 @@ public class TelaCadastroProduto extends JFrame {
         return txtCategoria.getText();
     }
 
-    public Float getTempoPreparo() throws CadastroProdutoException {
+    public Float getTempoPreparo() throws CadastroException {
         try {
             return Float.parseFloat(txtTempoPreparo.getText());
         }
         catch(NumberFormatException ex){
-            throw new CadastroProdutoException("Tempo de preparo informado é inválido");
+            throw new CadastroException(ex.getMessage());
         }
     }
 
@@ -72,4 +74,6 @@ public class TelaCadastroProduto extends JFrame {
     public void apresentarMensagem(String mensagem){
         JOptionPane.showMessageDialog(null,mensagem);
     }
+
+
 }
