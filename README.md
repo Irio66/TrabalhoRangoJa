@@ -16,20 +16,20 @@ O RangoJá é o núcleo de uma plataforma local de delivery para restaurantes, l
 Requisitos: **Java 17 ou superior**. O projeto é Java puro, sem bibliotecas externas.
 
 **IntelliJ IDEA:** abra a pasta do projeto e execute a classe
-`br.udesc.ceavi.ppr.rangoja.Main`.
+`br.udesc.ceavi.ppr.rangoja.sistema.Main`.
 
 **Terminal, sem Maven:**
 
 ```bash
 javac -d out $(find src/main/java -name "*.java")
-java -cp out br.udesc.ceavi.ppr.rangoja.Main
+java -cp out br.udesc.ceavi.ppr.rangoja.sistema.Main
 ```
 
 **Terminal, com Maven:**
 
 ```bash
 mvn compile
-java -cp target/classes br.udesc.ceavi.ppr.rangoja.Main
+java -cp target/classes br.udesc.ceavi.ppr.rangoja.sistema.Main
 ```
 
 ## Funcionalidades
