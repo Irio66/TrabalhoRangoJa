@@ -27,14 +27,15 @@ public class CadastroProdutoController {
 
     public void cadastrarProduto() {
         try {
+            validaNome(telaCadastro.getNomeProduto());
+            validaCategoria(telaCadastro.getCategoria());
+            validaDescricao(telaCadastro.getDescricao());
             String nome = telaCadastro.getNomeProduto();
-            validaNome(nome);
             String descricao = telaCadastro.getDescricao();
-            validaDescricao(descricao);
             BigDecimal preco = telaCadastro.getPrecoProduto();
             float tempoPreparo = telaCadastro.getTempoPreparo();
             String categoria = telaCadastro.getCategoria();
-            validaCategoria(categoria);
+
 
             produto = new Produto(nome, descricao, preco, categoria, tempoPreparo);
             produtoRepositorio.salvar(produto);

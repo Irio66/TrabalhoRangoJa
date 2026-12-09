@@ -15,15 +15,7 @@ public class Restaurante {
         this.bairro = bairro;
         this.numero = numero;
         this.CNPJ = CNPJ;
-        if(nome.isEmpty() || nome.isBlank()) {
-            throw new CadastroException("Nenhum nome informado!");
-        }
-        if(rua.isEmpty() || rua.isBlank()) {
-            throw new CadastroException("Nenhuma rua informada!");
-        }
-        if(bairro.isEmpty() || bairro.isBlank()) {
-            throw new CadastroException("Nenhum bairro informado!");
-        }
+
     }
 
     public String getNome() {

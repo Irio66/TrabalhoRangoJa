@@ -42,9 +42,13 @@ public class TelaCadastroRestaurante extends JFrame {
         }
     }
 
-    public int getCnpj(){
-        return Integer.parseInt(txtCnpj.getText());
-    }
+    public int getCnpj() throws CadastroException{
+        try {
+            return Integer.parseInt(txtCnpj.getText());
+        }catch (NumberFormatException e){
+            throw new CadastroException("CNPJ informado é inválido");
+        }
+        }
 
     public void apresentarMensagem(String mensagem){
         JOptionPane.showMessageDialog(this, mensagem);

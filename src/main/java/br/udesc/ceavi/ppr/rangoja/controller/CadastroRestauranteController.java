@@ -26,6 +26,9 @@ public class CadastroRestauranteController {
 
     public void cadastrarRestaurante(){
         try{
+            validaBairro(view.getBairro());
+            validaNome(view.getNomeRestaurante());
+            validaRua(view.getRua());
             String nome = view.getNomeRestaurante();
             String rua = view.getRua();
             String bairro = view.getBairro();
@@ -45,5 +48,22 @@ public class CadastroRestauranteController {
         }
 
 
+    }
+    public void validaNome(String nome) throws CadastroException{
+        if(nome.isEmpty()||nome.isBlank()){
+            throw new CadastroException("Nome não foi preenchido!");
+        }
+    }
+
+    public void validaRua(String rua) throws CadastroException{
+        if(rua.isEmpty()||rua.isBlank()){
+            throw new CadastroException("Rua não foi preenchida!");
+        }
+    }
+
+    public void validaBairro(String bairro) throws CadastroException{
+        if(bairro.isEmpty()||bairro.isBlank()){
+            throw new CadastroException("Bairro não foi preenchido!");
+        }
     }
 }
