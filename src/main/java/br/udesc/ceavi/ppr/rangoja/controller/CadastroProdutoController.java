@@ -28,10 +28,13 @@ public class CadastroProdutoController {
     public void cadastrarProduto() {
         try {
             String nome = telaCadastro.getNomeProduto();
+            validaNome(nome);
             String descricao = telaCadastro.getDescricao();
+            validaDescricao(descricao);
             BigDecimal preco = telaCadastro.getPrecoProduto();
             float tempoPreparo = telaCadastro.getTempoPreparo();
             String categoria = telaCadastro.getCategoria();
+            validaCategoria(categoria);
 
             produto = new Produto(nome, descricao, preco, categoria, tempoPreparo);
             produtoRepositorio.salvar(produto);
@@ -45,6 +48,25 @@ public class CadastroProdutoController {
 
         }
 
+
+
+    }
+    public void validaNome(String nome) throws CadastroException{
+        if(nome.isEmpty()||nome.isBlank()){
+            throw new CadastroException("Nome não foi preenchido!");
+        }
+  }
+
+    public void validaDescricao(String descricao) throws CadastroException{
+        if(descricao.isEmpty()||descricao.isBlank()){
+            throw new CadastroException("Descrição não foi preenchida!");
+        }
+    }
+
+    public void validaCategoria(String categoria) throws CadastroException{
+        if(categoria.isEmpty()||categoria.isBlank()){
+            throw new CadastroException("Categoria não foi preenchida!");
+        }
 
     }
 }

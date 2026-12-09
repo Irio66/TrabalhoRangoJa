@@ -17,15 +17,7 @@ public class Produto {
         this.preco = preco;
         this.nome = nome;
         this.tempoPreparo = tempoPreparo;
-        if(nome.isBlank() || nome.isEmpty()) {
-            throw new CadastroException("Nenhum nome informado");
-        }
-        if(descricao.isBlank() || descricao.isEmpty()){
-            throw new CadastroException("Nenhuma descrição informada");
-        }
-        if(categoria.isBlank() || categoria.isEmpty()){
-            throw new CadastroException("Nenhuma categoria informada");
-        }
+
     }
 
     public String getNome() {
@@ -48,7 +40,8 @@ public class Produto {
         return tempoPreparo;
     }
 
-    public String getDetalhes() {
+    @Override
+    public String toString() {
         StringBuilder detalhes = new StringBuilder();
         detalhes.append("Nome: " + nome + "\n");
         detalhes.append("Descricao: " + descricao + "\n");
