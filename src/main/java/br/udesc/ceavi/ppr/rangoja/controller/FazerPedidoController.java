@@ -28,7 +28,7 @@ public class FazerPedidoController {
         this.repositorioPedido = repositorioPedido;
         this.repositorioProduto = repositorioProduto;
         
-        
+        view.inicializarProdutos(repositorioProduto.listarProdutos());
         adicionarAcoes();
         view.apresentar();
 

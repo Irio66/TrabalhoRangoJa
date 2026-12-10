@@ -11,7 +11,7 @@ public class Produto {
     private String categoria;
     private float tempoPreparo;
 
-    public Produto (String nome, String descricao, BigDecimal preco,String categoria, float tempoPreparo) throws CadastroException {
+    public Produto (String nome, String descricao, BigDecimal preco,String categoria, float tempoPreparo)  {
         this.categoria = categoria;
         this.descricao = descricao;
         this.preco = preco;

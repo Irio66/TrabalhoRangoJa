@@ -4,10 +4,13 @@ import br.udesc.ceavi.ppr.rangoja.controller.CadastroProdutoController;
 import br.udesc.ceavi.ppr.rangoja.controller.FazerPedidoController;
 import br.udesc.ceavi.ppr.rangoja.dao.PedidoDAO;
 import br.udesc.ceavi.ppr.rangoja.dao.ProdutoDAO;
+import br.udesc.ceavi.ppr.rangoja.model.Produto;
 import br.udesc.ceavi.ppr.rangoja.repository.PedidoRepository;
 import br.udesc.ceavi.ppr.rangoja.repository.ProdutoRepository;
 import br.udesc.ceavi.ppr.rangoja.view.TelaCadastroProduto;
 import br.udesc.ceavi.ppr.rangoja.view.TelaFazerPedido;
+
+import java.math.BigDecimal;
 
 /**
  * Ponto de entrada do RangoJá.
@@ -18,14 +21,17 @@ public class Main {
 
     public static void main(String[] args) {
 
-        TelaCadastroProduto telaCadastro = new TelaCadastroProduto();
+        /*TelaCadastroProduto telaCadastro = new TelaCadastroProduto();
         ProdutoRepository produtoRepository = new ProdutoDAO();
-        CadastroProdutoController produtoController = new CadastroProdutoController(produtoRepository,telaCadastro);
-        
-       /* TelaFazerPedido telaPedido = new TelaFazerPedido();
+        CadastroProdutoController produtoController = new CadastroProdutoController(produtoRepository,telaCadastro);*/
+
+        Produto produto1 = new Produto("Macarrão Carbonara","Feito com bacon e ovos",new BigDecimal("50"),"Massas",45);
+
+        TelaFazerPedido telaPedido = new TelaFazerPedido();
         ProdutoRepository repositorioProduto = new ProdutoDAO();
+        repositorioProduto.salvar(produto1);
         PedidoRepository repositorioPedido = new PedidoDAO();
-        FazerPedidoController controlador = new FazerPedidoController(telaPedido,repositorioProduto,repositorioPedido);*/
+        FazerPedidoController controlador = new FazerPedidoController(telaPedido,repositorioProduto,repositorioPedido);
 
 
 
